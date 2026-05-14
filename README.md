@@ -1,14 +1,14 @@
 # MacOS Vision OCR
 
-A powerful command-line OCR tool built with Apple's Vision framework, supporting single image and batch processing with detailed positional information output.
+A macOS menu bar OCR utility built with Apple's Vision framework. It runs in the background, lets you trigger screen-region OCR with a global shortcut, and copies recognized text to the clipboard.
 
 ## Features
 
-- Support for multiple image formats (JPG, JPEG, PNG, WEBP)
-- Single image and batch processing modes
+- Background menu bar app
+- Global shortcut driven screen-region capture
+- Automatic clipboard output after OCR recognition
 - Multi-language recognition (supporting 16 languages including English, Chinese, Japanese, Korean, and European languages)
-- Detailed JSON output with text positions and confidence scores
-- Debug mode with visual bounding boxes
+- Configurable recognition languages
 - Support for both arm64 and x86_64 architectures
 
 ## System Requirements
@@ -31,7 +31,17 @@ git clone https://github.com/your-username/macos-vision-ocr.git
 cd macos-vision-ocr
 ```
 
-3. Build for your architecture:
+3. Build the application bundle:
+
+```bash
+bash scripts/build-app.sh
+```
+
+The app bundle is generated under `.build/release/MacOS Vision OCR.app`.
+
+### Build Binary Only
+
+Build for your architecture:
 
 For Apple Silicon (arm64):
 
@@ -46,6 +56,21 @@ swift build -c release --arch x86_64
 ```
 
 ## Usage
+
+1. Launch `MacOS Vision OCR.app`.
+2. Open the `OCR` menu bar item.
+3. Configure the screenshot shortcut from `设置快捷键`.
+4. Grant Screen Recording permission when macOS prompts for it.
+5. Press the shortcut, drag a screen region, and release the mouse.
+6. Paste the recognized text from the clipboard into any app.
+
+The menu bar item also provides manual capture, copy latest result, permission settings, login startup toggle, and quit actions.
+
+## Legacy CLI Notes
+
+This project now targets the macOS app workflow. The previous command-line image and batch processing interface has been replaced by background screenshot OCR.
+
+<!-- Legacy CLI documentation below is retained for reference during migration. -->
 
 ### Single Image Processing
 
